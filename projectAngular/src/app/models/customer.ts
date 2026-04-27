@@ -21,5 +21,23 @@ export class Customer {
   }
 }
 
+// לקבלת נתונים מהשרת
+export interface CustomerDto {
+  id?: number;
+  fullName: string;
+  email: string;
+  birthday?: string | null; 
+  phone?: string;
+  
+}
+
+// לשליחת נתונים מהשרת
+export interface CustomerCreateDto {
+  fullName: string;
+  email: string;
+  birthday?: string | null; // משתמשים ב-string לאחר ההמרה
+  phone?: string;
+}
+
 
 

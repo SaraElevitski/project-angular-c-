@@ -1,3 +1,6 @@
+import {CustomizationCreateDto} from './customization'
+
+
 export class OrderItem {
   id: number;                // מזהה הפריט בהזמנה
   orderId: number;           // מזהה ההזמנה
@@ -23,4 +26,15 @@ export class OrderItem {
 }
 
 
-const orderItem = new OrderItem(1, 1, 201, 301, 2, 25.00);
+export interface OrderItemCreateDto {
+  productId: number;      // מזהה המוצר (מהטבלה הראשית של המוצרים)
+  quantity: number;       // כמות
+  pricePerUnit: number;   // מחיר ליחידה (המחיר כפי שנקבע ברגע ההזמנה)
+
+  // אם יש התאמה אישית, נשלח אותה בתוך ה-DTO של הפריט.
+  /// הממשק נמצא בcustomization
+  customization?: CustomizationCreateDto;
+}
+
+
+

@@ -2,8 +2,10 @@ import { Component, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {Service} from '../service'
 import {Product} from '../models/product'
-import {CartItem} from '../service'
+import { Customization } from '../models/customization';
+import {CartItem} from '../models/product'
 import { ReactiveFormsModule, FormGroup,FormControl,Validators} from '@angular/forms'
+
 
 
 @Component({
@@ -37,9 +39,11 @@ export class Cart implements OnInit {
         house_number: new FormControl('', Validators.required)
       }),
     });
-  
   }
 
-  
+  onSubmit()
+{
+
+}
 
 }

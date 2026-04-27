@@ -3,23 +3,23 @@ export class Customization {
   productId: number;      // מזהה המוצר
   textToPrint: string;    // טקסט להדפסה
   colorText: string;      // צבע טקסט
-  fontName: string;       // שם הפונט
-  sizeText: number;       // גודל הטקסט
 
   constructor(
     id: number,
     productId: number,
     textToPrint: string,
-    colorText: string,
-    fontName: string,
-    sizeText: number
+    colorText: string
   ) {
     this.id = id;
     this.productId = productId;
     this.textToPrint = textToPrint;
     this.colorText = colorText;
-    this.fontName = fontName;
-    this.sizeText = sizeText;
   }
 }
 
+
+export interface CustomizationCreateDto {
+  // נתוני ההתאמה האישית שצריך לשמור
+  textToPrint: string;    // טקסט להדפסה
+  colorText: string;      // צבע טקסט
+}

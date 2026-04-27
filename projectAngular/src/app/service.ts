@@ -3,37 +3,19 @@ import { HttpClient, HttpParams, HttpErrorResponse } from '@angular/common/http'
 import { Product } from './models/product';
 import { Observable,throwError, of} from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import { Customization } from './models/customization';
-
-export interface CustomerDto {
-  Id?: number;
-  FullName: string;
-  Email: string;
-  Birthday?: string | null; 
-  Phone?: string;
-  
-}
-
-export interface CustomerCreateDto {
-  FullName: string;
-  Email: string;
-  Birthday?: string | null; // משתמשים ב-string לאחר ההמרה
-  Phone?: string;
-}
+import {CustomerDto} from './models/customer';
+import {CartItem} from './models/product'
+import {OrderCreateDto, Order} from './models/order'
 
 
-export interface CartItem extends Product {
-    customization?: Customization; // ⬅️ המאפיין האופציונלי של התאמה אישית
-    // אופציונלי: ID ייחודי לכל פריט בעגלה
-    cartItemId: string;// חשוב להוספת פריט פעמיים
-    }
 
 @Injectable({
   providedIn: 'root',
 })
 export class Service {
-  private apiUrlProduct = 'http://localhost:5183/api/product';
-  private apiUrlCustomer = 'http://localhost:5183/api/customer';
+  private apiUrl = 'http://localhost:5183/api/'
+  // private apiUrlProduct = 'http://localhost:5183/api/product';
+  // private apiUrlCustomer = 'http://localhost:5183/api/customer';
 
   constructor(private http: HttpClient) {}
 
@@ -63,11 +45,11 @@ export class Service {
       params = params.set('maxPrice', maxPrice.toString());
     }
 
-    return this.http.get<Product[]>(this.apiUrlProduct, { params: params });
+    return this.http.get<Product[]>(`${this.apiUrl}product`, { params: params });
   }
 
   getProductById(id: number): Observable<Product> {
-    const url = `${this.apiUrlProduct}/${id}`;
+    const url = `${this.apiUrl}product/${id}`;
     return this.http
       .get<Product>(url)
       // .pipe(tap((data) => console.log('📦 Data from server:', data)));
@@ -76,14 +58,14 @@ export class Service {
    signup(dto: CustomerDto): Observable<string> {
     // Backend returns a plain text message (e.g. "המשתמש נוצר בהצלחה").
     // Request the response as text to avoid JSON parse errors in the client.
-    return this.http.post(`${this.apiUrlCustomer}/register`, dto, { responseType: 'text' }).pipe(
+    return this.http.post(`${this.apiUrl}customer/register`, dto, { responseType: 'text' }).pipe(
       catchError(this.handleError)
     );
   }
 
    emailExists(email: string): Observable<boolean> {
     const params = new HttpParams().set('email', email);
-    return this.http.get<{ exists: boolean }>(`${this.apiUrlCustomer}/exists`, { params })
+    return this.http.get<{ exists: boolean }>(`${this.apiUrl}customer/exists`, { params })
       .pipe(
         map(res => !!res && !!res.exists),
         catchError(() => of(false))
@@ -91,7 +73,7 @@ export class Service {
   }
 
   getById(id: number): Observable<CustomerDto> {
-    return this.http.get<CustomerDto>(`${this.apiUrlCustomer}/${id}`)
+    return this.http.get<CustomerDto>(`${this.apiUrl}customer/${id}`)
       .pipe(catchError(this.handleError));
   }
 
@@ -136,6 +118,29 @@ export class Service {
   const raw = localStorage.getItem('cartItems') || '[]';
   return JSON.parse(raw);
 }
+
+
+  // getById(id: number): Observable<CustomerDto> {
+  //   return this.http.get<CustomerDto>(`${this.apiUrlCustomer}/${id}`)
+  //     .pipe(catchError(this.handleError));
+  // }
+
+// שימוש בPOST ולא בGET כדי שהמייל לא יהיה חלק מהURL
+  getUserByEmail(email: string) : Observable<CustomerDto | null>
+  {
+    const url = `${this.apiUrl}customer/find`
+    return this.http.post<CustomerDto | null>(url , JSON.stringify(email)
+      ,{headers: {'Content-Type': 'application/json'}}
+      
+    );
+  }
+
+  postOrder(orderData :OrderCreateDto ) : Observable<Order>
+  {
+     return this.http.post<Order>(`${this.apiUrl}order`, orderData);
+  }
+
+
 
 
 

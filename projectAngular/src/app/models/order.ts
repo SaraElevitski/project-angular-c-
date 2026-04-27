@@ -1,3 +1,5 @@
+import {OrderItemCreateDto} from './order-item'
+
 export class Order {
   id: number;             // מזהה ההזמנה
   customersId: number;    // מזהה הלקוח
@@ -12,4 +14,18 @@ export class Order {
   }
 }
 
-const order = new Order(1, 1, new Date(), 100.50);
+
+
+
+//DTO הראשי שכולל הכל
+export interface OrderCreateDto
+{
+ customersId: number;    // מזהה הלקוח
+  orderDate: string;      // תאריך ההזמנה (או Date במידה שהשרת תומך)
+  totalPrice: number;     // מחיר כולל (שימו לב: מומלץ לחשב נתון זה בשרת כדי למנוע טעויות)
+
+  // שדה זה מייצג את "טבלת פרטי המוצר בהזמנה"
+  // זהו מערך של פריטים (Order Item) שיכול להיות ריק או להכיל פריטים רבים.
+  items: OrderItemCreateDto[]
+  }
+

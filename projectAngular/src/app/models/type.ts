@@ -10,4 +10,3 @@ export class Type {
   
 }
 
-const type = new Type(1, "Shirt");

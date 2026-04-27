@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core'; // 👈 הוסף ChangeDetectorRef
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute,RouterModule } from '@angular/router';
 import { Service } from '../service';
 import { CommonModule } from '@angular/common';
@@ -93,9 +93,7 @@ export class ProductDetails implements OnInit, OnDestroy {
         id: Date.now(), // ⬅️ ID ייחודי זמני
         productId: this.product.id,
         textToPrint: this.Caption!.trim(), // ⬅️ ! מכיוון שבדקנו ש-textIsPresent הוא true
-        colorText: this.Color,
-        fontName: 'Arial', // ⬅️ דוגמה לפונט ברירת מחדל
-        sizeText: 14, // ⬅️ דוגמה לגודל ברירת מחדל
+        colorText: this.Color
       };
 
       // 4. יצירת פריט עגלה מורכב (מוצר + התאמה אישית)

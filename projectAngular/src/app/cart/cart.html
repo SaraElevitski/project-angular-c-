@@ -23,8 +23,8 @@
 
 <div *ngIf="!showDetails">
   <button (click)="showDetails = true">חזרה לעגלת הקניות</button>
-  <!-- (ngSubmit)="onSubmit()" -->
-  <form [formGroup]="myForm" >
+ 
+  <form [formGroup]="myForm"  (ngSubmit)="onSubmit()">
   <h3>פרטים אישיים</h3>
   
   <div>

@@ -1,3 +1,5 @@
+import {Customization} from '../models/customization'
+
 export class Product {
 
     
@@ -21,5 +23,13 @@ export class Product {
   }
 
 }
+
+
+export interface CartItem extends Product {
+    customization?: Customization; // ⬅️ המאפיין האופציונלי של התאמה אישית
+    // אופציונלי: ID ייחודי לכל פריט בעגלה
+    cartItemId: string;// חשוב להוספת פריט פעמיים
+    }
+
 
 

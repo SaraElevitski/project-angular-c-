@@ -1,6 +1,6 @@
-<h2 mat-dialog-title>הרשמה</h2>
-
-<mat-dialog-content>
+<div *ngIf="!isSigninMode">
+<mat-dialog-content >
+  <h2 mat-dialog-title>הרשמה</h2>
   <mat-form-field appearance="outline" style="width:100%;">
     <mat-label>אימייל</mat-label>
     <input matInput [(ngModel)]="email">
@@ -23,8 +23,21 @@
     <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
     <mat-datepicker #picker></mat-datepicker>
   </mat-form-field>
+ </mat-dialog-content>
 
 <mat-dialog-actions align="end">
   <!-- <button mat-button mat-dialog-close>ביטול</button> -->
   <button mat-raised-button color="primary" (click)="signup()">הרשמה</button>
 </mat-dialog-actions>
+
+
+</div>
+
+<div *ngIf="isSigninMode">
+
+<input placeholder="הכנס מייל" [(ngModel)]="email">
+<button type="button" (click)="checkEmailExists()"> התחבר </button>
+
+<button (click)="isSigninMode = false" type="button"> עדיין לא נרשמת? הרשם עכשיו</button>
+
+</div>

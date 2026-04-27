@@ -6,7 +6,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms'; // נדרש לשגיאה הבאה (NG8002)
 import { MatButtonModule } from '@angular/material/button';
-import { Service, CustomerCreateDto } from '../service';
+import { Service } from '../service';
+import { CommonModule } from '@angular/common';
+import {CustomerCreateDto} from '../models/customer';
+
 
 @Component({
   selector: 'app-signup',
@@ -18,12 +21,17 @@ import { Service, CustomerCreateDto } from '../service';
     MatButtonModule,
     MatDatepickerModule,
     MatNativeDateModule,
+    CommonModule
   ],
   templateUrl: './signup.html',
   styleUrl: './signup.css',
 })
 export class Signup {
   constructor(private service: Service) {}
+//משתנה להצגת התחברות או הרשמה
+  isSigninMode: boolean = true;
+  // האם המייל קיים או לא 
+  isEmailExists: boolean = false;
   
   fullName: string = '';
   phone: string = '';
@@ -45,10 +53,10 @@ export class Signup {
 
     // יצירת ה-DTO
     const customerData: CustomerCreateDto = {
-      Email: this.email,
-      FullName: this.fullName,
-      Phone: this.phone,
-      Birthday: birthdayString, // ⬅️ שולח מחרוזת קצרה
+      email: this.email,
+      fullName: this.fullName,
+      phone: this.phone,
+      birthday: birthdayString, // ⬅️ שולח מחרוזת קצרה
     };
 
     // ⬅️ חובה לבטל הערות כדי לראות אם יש שגיאת CORS/HTTP!
@@ -63,4 +71,29 @@ export class Signup {
       },
     });
   }
+
+  checkEmailExists() {
+  if (this.email) { // ודא שהאימייל אינו ריק
+    this.service.getUserByEmail(this.email).subscribe({
+      next: (customer) => {
+        // אם השרת מחזיר משתמש (customer), סימן שהמייל קיים.
+        this.isEmailExists = true; 
+        console.log('מייל קיים:');
+        sessionStorage.setItem('user', JSON.stringify(customer))
+      },
+      error: (err) => {
+        // אם השרת החזיר NotFound (404), זה אומר שהמייל אינו קיים.
+        // אם זו שגיאה אחרת (500), צריך לטפל בה.
+        if (err.status === 404) {
+             this.isEmailExists = false;
+             console.log('מייל לא קיים')
+             alert('המייל לא קיים במערכת, הרשם')
+        } else {
+             console.log('שגיאה בבדיקת מייל:', err);
+             
+        }
+      }
+    });
+  }
+}
 }

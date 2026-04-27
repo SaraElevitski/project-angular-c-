@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Service } from '../service';
 import { CommonModule } from '@angular/common';
 import {CustomerCreateDto} from '../models/customer';
+import {App} from '../app';
 
 
 @Component({
@@ -27,7 +28,7 @@ import {CustomerCreateDto} from '../models/customer';
   styleUrl: './signup.css',
 })
 export class Signup {
-  constructor(private service: Service) {}
+  constructor(private service: Service ) {}
 //משתנה להצגת התחברות או הרשמה
   isSigninMode: boolean = true;
   // האם המייל קיים או לא 

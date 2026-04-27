@@ -25,8 +25,8 @@
     </div>
     
     <div class="product-info">
-      <p><b>מחיר:</b> {{ product.price }} ₪</p>
-      <p><b>קטגוריה (ID):</b> {{ product.categoryId }}</p>
+      <p><b>Price:</b> {{ product.price }} ₪</p>
+      <p><b> Size:</b> {{ getSizeName(product.sizeId) }}</p>  
     </div>
 
     <div *ngIf="!Customization">

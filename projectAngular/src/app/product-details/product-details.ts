@@ -8,6 +8,12 @@ import {Customization} from '../models/customization'
 import { Product } from '../models/product';
 
 
+interface Size {
+  id: number;
+  name: string;
+}
+
+
 @Component({
   selector: 'app-product-details',
   templateUrl: './product-details.html',
@@ -21,6 +27,25 @@ export class ProductDetails implements OnInit, OnDestroy {
   error: string = '';
   private destroy$ = new Subject<void>();
   private currentRequestSub?: Subscription;
+
+  //להצגת המידה
+  sizes: Size[] = [
+    { id: 1, name: 'S' },
+    { id: 2, name: 'M' },
+    { id: 3, name: 'L' },
+    { id: 4, name: '300ml' },
+    { id: 5, name: '500ml' },
+    { id: 6, name: 'One Size' } // שנה את 'oneSize' ל-'One Size' לצורך תצוגה
+  ];
+
+
+    getSizeName(sizeId: number): string {
+    const size = this.sizes.find(s => s.id === sizeId);
+    return size ? size.name : 'N/A';
+  }
+
+
+
 
 //הצגה של קלט התאמה אישית או לא
   Customization : boolean = false

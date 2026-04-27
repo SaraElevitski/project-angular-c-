@@ -2,6 +2,7 @@
 using DalSql.models;
 using Dto;
 using IDal;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,10 +28,20 @@ namespace DalSql
 
             return CustomerConverters.ToDto(model);
         }
+
+
+
+        public async Task<CustomerDto?> FindUserByEmail(string email)
+        {
+
+            var customer = await pixoDB.Customers.FirstOrDefaultAsync(c => c.Email == email); 
+
+            if (customer == null)
+                return null;
+
+            return CustomerConverters.ToDto(customer);
+        }
+
     }
-
-
-
-
-}
+    }
 

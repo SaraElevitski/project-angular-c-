@@ -21,8 +21,6 @@ public partial class Product
 
     public virtual Category? Category { get; set; }
 
-    public virtual ICollection<Customization> Customizations { get; set; } = new List<Customization>();
-
     public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 
     public virtual Size? Size { get; set; }

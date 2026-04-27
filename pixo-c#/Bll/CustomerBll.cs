@@ -18,9 +18,18 @@ namespace Bll
             customerD = user;
         }
 
+        //הוספת משתמש
          public async Task<CustomerDto> AddUser(CustomerCreateDto dto)
         {
             return await customerD.AddUser(dto);
         }
+
+
+        //מציאת המייל להתחברות 
+        public async Task<CustomerDto?> FindUserByEmail(string email)
+        {
+            return await customerD.FindUserByEmail(email);
+        }
     }
+
 }

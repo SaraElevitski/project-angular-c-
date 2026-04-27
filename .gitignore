@@ -27,3 +27,15 @@ Server/packages/
 # -------------------------
 .DS_Store
 Thumbs.db
+
+**/.vs/
+
+# התעלמות מתיקיות bin ו-obj (שנוצרות כשמריצים C#)
+bin/
+obj/
+**/bin/
+**/obj/
+
+# התעלמות מ-node_modules של אנגולר
+node_modules/
+**/node_modules/

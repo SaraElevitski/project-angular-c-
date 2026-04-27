@@ -18,11 +18,6 @@ namespace DalSql
             pixoDB = db;
         }
 
-        //   public async Task<IEnumerable<productDto>> GetProducts()
-        //{
-        //    var productList = pixoDB.Products.Include(p => p.Category).Include(p => p.Type).Include(p => p.Size).ToList();
-        //    return await converters.productConverters.ToDtoList(productList);
-        //}
 
         public async Task<IEnumerable<productDto>> GetProducts(
              string? search,
@@ -33,18 +28,17 @@ namespace DalSql
 
 
             IQueryable<Product> query = pixoDB.Products
-                                .Include(p => p.Category) // שמירת ה-Include-ים כדי לשלוף נתונים קשורים
+                                .Include(p => p.Category)
                                 .Include(p => p.Type)
                                 .Include(p => p.Size)
                                 .AsQueryable(); // AsQueryable() כדי לוודא שמתחילים כשאילתה
 
-            // ב. בניית תנאי הסינון (Apply Filtering Logic)
+            // תנאי הסינון 
 
             // סינון לפי מונח חיפוש
             if (!string.IsNullOrEmpty(search))
             {
                 var lowerSearch = search.ToLower();
-                // ה-Where נאגר כחלק מה-IQueryable ויתורגם ל-SQL LIKE
                 query = query.Where(p =>
                     p.Name.ToLower().Contains(lowerSearch)
                 );
@@ -68,11 +62,9 @@ namespace DalSql
                 query = query.Where(p => p.Price <= maxPrice.Value);
             }
 
-            // ג. ביצוע השאילתה בבסיס הנתונים והשליפה הסופית
-            // רק כאן Entity Framework מבצע את שאילתת SQL הכוללת את כל תנאי ה-WHERE
+            // ביצוע השאילתה בבסיס הנתונים והשליפה הסופית
             var productList = await query.ToListAsync();
 
-            // ד. המרה ל-DTO והחזרה
             return productConverters.ToDtoList(productList);
         }
 
@@ -89,6 +81,7 @@ namespace DalSql
             return productConverters.ToDtoList(models);
         }
 
+        //הצגת מוצר לפי ID
         public async Task<productDto?> GetById(int id)
         {
 
@@ -99,8 +92,22 @@ namespace DalSql
 
             return productConverters.ToDto(product);
         }
+
+
+        //מחיקת מוצר
+        public  async Task<bool> deleteProductById(int productId)
+        {
+            var productToDelete = await pixoDB.Products.FirstOrDefaultAsync(p => p.Id == productId);
+
+            if (productToDelete != null)
+            {
+                pixoDB.Products.Remove(productToDelete);
+                await pixoDB.SaveChangesAsync();
+                return true;
+            }
+            return false;
+        }
+
     }
-
-
-}
+    }
 

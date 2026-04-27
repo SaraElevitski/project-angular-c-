@@ -12,6 +12,6 @@ namespace IDal
     {
 
         Task<CustomerDto> AddUser(CustomerCreateDto dto);
-
+        Task<CustomerDto?> FindUserByEmail(string email);
     }
 }

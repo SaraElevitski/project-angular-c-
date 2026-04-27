@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet,RouterModule } from '@angular/router';
+import {Service} from './service'
 
 
 
@@ -10,5 +11,13 @@ import { RouterOutlet,RouterModule } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('projectAngular');
+ 
+// public displayUserName = this.Service.getCurrentCustomerId; // ✅ קורא מה-Service
+    
+//     constructor(private service: Service) {}
+
+//     ngOnInit(): void {
+//         // ה-AuthService כבר טוען את המשתמש ב-constructor שלו
+//     }
+  
 }

@@ -57,6 +57,12 @@ CREATE TABLE Customizations (
     SizeText int
 );
 
+ALTER TABLE Customizations
+DROP COLUMN FontName;
+
+
+SELECT * FROM Customizations
+
 CREATE TABLE Orders (
     Id INT IDENTITY PRIMARY KEY,
     customerId INT FOREIGN KEY REFERENCES customers(Id),
@@ -64,11 +70,10 @@ CREATE TABLE Orders (
     TotalPrice DECIMAL(10,2)
 );
 
-CREATE TABLE OrderItems (
+CREATE TABLE OrderItem (
     Id INT IDENTITY PRIMARY KEY,
     OrderId INT FOREIGN KEY REFERENCES Orders(Id),
     ProductId INT FOREIGN KEY REFERENCES Products(Id),
-	CustomizationsId INT FOREIGN KEY REFERENCES Customizations(Id),
     Quantity INT,
     PricePerUnit DECIMAL(10,2)
 );
@@ -169,3 +174,55 @@ WHERE
 
 	ALTER TABLE Customers
 ADD CONSTRAINT UQ_Customers_Email UNIQUE (Email);
+
+DELETE FROM Customers 
+WHERE Id = 2;  
+
+select * from [Customizations]
+select * from OrderItem
+select * from Orders
+select * from[dbo].[customers]
+select * from[dbo].[Products]
+select * from[dbo].[Sizes]
+select * from[dbo].[Type]
+select * from[dbo].[Categories]
+SELECT TOP 10 * FROM OrderItem;
+
+select * from[dbo].[Products]
+
+UPDATE Products
+SET ImageUrl = 'bag7.jpg'
+WHERE Id = 45;
+-------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------הכנסה חדשה-------------------------------------------------------
+INSERT INTO Categories (Name)
+VALUES  ('Clothing and fashion'),('Gadgets and gifts'),('for home');
+
+
+INSERT INTO Sizes (SizeName)
+VALUES ('S'), ('M'), ('L'), ('300ml'), ('500ml'),('oneSize');
+
+
+
+INSERT INTO Type (Name)
+VALUES('Shirts'), ('Hats'), ('Cups'), ('Keychains'), ('Pillows'), ('Bags');
+
+
+DELETE FROM Products;
+DBCC CHECKIDENT ('Products', RESEED, 0);
+
+
+SELECT * FROM OrderItem
+EXEC sp_rename 'OrderItems', 'OrderItem';
+
+
+INSERT INTO Orders (CustomerId, OrderDate, TotalPrice)
+VALUES 
+(1, SYSDATETIME(), 200.00),
+(1, SYSDATETIME(), 50.00);
+
+insert into OrderItem(OrderId,ProductId,Quantity,PricePerUnit)
+values
+(21,9,3,14.90),
+(21,17,1,49.90)
+

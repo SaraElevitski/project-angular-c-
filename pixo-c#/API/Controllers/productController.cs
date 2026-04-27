@@ -14,12 +14,15 @@ namespace API.Controllers
     {
 
         private readonly IBll.IproductBll productB;
-        //נאתחל אותו בבנאי שמקבל מופע שלו בהזרקה
+
         public productController(IBll.IproductBll p)
         {
             productB = p;
 
         }
+
+
+        // קבלת המוצרים גם לפי סינון
         [HttpGet]
         public async Task<ActionResult<IEnumerable<productDto>>> Get(
             [FromQuery] string? search,
@@ -29,12 +32,12 @@ namespace API.Controllers
         {
 
             var products = await productB.GetProducts(search, categoryId, minPrice, maxPrice);
-
-            // 2. עוטפים את התוצאה ב-Ok() ומחזירים ללקוח
             return Ok(products);
 
         }
 
+
+        // הוספת רשימת מוצרים
         [HttpPost("list")]
         public async Task<ActionResult<IEnumerable<productDto>>> AddProducts([FromBody] List<ProductCreateDto> list)
         {
@@ -42,7 +45,7 @@ namespace API.Controllers
         }
 
 
-        //ID מוצר לפי 
+        //הצגה -ID מוצר לפי 
         [HttpGet("{id}")]
         public async Task<ActionResult<productDto>> GetProductById(int id)
         {
@@ -52,9 +55,21 @@ namespace API.Controllers
 
             return Ok(product);
         }
+
+
+        [HttpDelete("{productId}")]
+        public async Task<IActionResult> deleteProductById(int productId)
+        {
+            bool success = await productB.deleteProductById(productId);
+            if (success)
+                return Ok("המוצר נמחק בהצלחה");
+
+            else
+                return NotFound(new { message = $"מוצר עם מזהה {productId} לא נמצא למחיקה." });
+
+
+        }
+
     }
-
-
-
 }
 

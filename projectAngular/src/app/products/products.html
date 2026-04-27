@@ -1,102 +1,198 @@
-<!-- 🔍 סרגל סינונים מעוצב -->
 <div class="filters-container">
-  
-  <!-- תיבת חיפוש -->
+       
   <div class="filter-item">
-    <label>🔍 חיפוש מוצר:</label>
-    <input 
-      type="text" 
-      [(ngModel)]="searchTerm" 
-      (input)="onSearchChange()" 
+            <label>🔍 חיפוש מוצר:</label>        
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (input)="onSearchChange()"
       placeholder="הקלד שם מוצר..."
       class="search-box"
     />
+     
   </div>
 
-  <!-- מחיר מינימום -->
+   
   <div class="filter-item">
-    <label>💰 מחיר מינימום:</label>
-    <input 
-      type="number" 
-      [(ngModel)]="minPrice" 
-      (input)="onPriceChange()" 
+            <label>💰 מחיר מינימום:</label>        
+    <input
+      type="number"
+      [(ngModel)]="minPrice"
+      (input)="onPriceChange()"
       placeholder="0"
       class="price-input"
-    >
+    />
+     
   </div>
 
-  <!-- מחיר מקסימום -->
+   
   <div class="filter-item">
-    <label>💰 מחיר מקסימום:</label>
-    <input 
-      type="number" 
-      [(ngModel)]="maxPrice" 
-      (input)="onPriceChange()" 
+            <label>💰 מחיר מקסימום:</label>        
+    <input
+      type="number"
+      [(ngModel)]="maxPrice"
+      (input)="onPriceChange()"
       placeholder="1000"
       class="price-input"
-    >
+    />
+     
   </div>
 
-  <!-- כפתור ניקוי -->
+   
   <div class="filter-item">
-    <button 
+       
+    <button
       class="clear-btn"
-      (click)="minPrice = null; maxPrice = null; searchTerm = ''; onPriceChange(); onSearchChange()"
+      (click)="
+        minPrice = null;
+        maxPrice = null;
+        searchTerm = '';
+        selectedTypeId = null;
+        sortOrder = null;
+        onPriceChange();
+        onSearchChange();
+        onTypeChange();
+        onSortChange()
+      "
     >
-      🗑️ נקה סינונים
+                        🗑️ נקה סינונים            
     </button>
+     
   </div>
-
 </div>
 
-<hr class="divider">
+<hr class="divider" />
 
-<!-- 📦 רשת מוצרים -->
+<div class="sidebar-filters-container">
+  <div class="type-filters-sidebar">
+    <h3 class="filter-title">סוג מוצר</h3>
+
+    <div class="filter-option">
+      <label>
+        <input
+          type="radio"
+          name="typeFilter"
+          [value]="null"
+          [(ngModel)]="selectedTypeId"
+          (change)="onTypeChange()"
+        />
+        כל הסוגים
+      </label>
+    </div>
+
+    <div *ngFor="let type of availableTypes" class="filter-option">
+      <label>
+        <input
+          type="radio"
+          name="typeFilter"
+          [value]="type.id"
+          [(ngModel)]="selectedTypeId"
+          (change)="onTypeChange()"
+        />
+        {{ type.name }}
+      </label>
+    </div>
+  </div>
+
+  <hr class="divider-vertical" />
+
+  <div class="sort-filters-sidebar">
+    <h3 class="filter-title">מיון לפי מחיר</h3>
+
+    <div class="filter-option">
+      <label>
+        <input 
+    type="radio" 
+    name="sortFilter"
+    [value]="'asc'"
+    [(ngModel)]="sortOrder" 
+    (change)="onSortChange()" 
+/>
+        💰 מחיר עולה (זול ליקר)
+      </label>
+    </div>
+
+    <div class="filter-option">
+      <label>
+        <input
+          type="radio"
+          name="sortFilter"
+          [value]="'desc'"
+          [checked]="sortOrder"
+          (change)="onSortChange()"
+        />
+        💎 מחיר יורד (יקר לזול)
+      </label>
+    </div>
+
+    <div class="filter-option">
+      <label>
+        <input
+          type="radio"
+          name="sortFilter"
+          [value]="null"
+          [checked]="sortOrder"
+          (change)="onSortChange()"
+        />
+        ללא מיון
+      </label>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
 <div *ngIf="products$ | async as products; else loadingOrEmpty">
-  
+       
   <div *ngIf="products.length > 0; else noResults">
-    
+               
     <div class="products-grid">
-      
+                                         
       <div *ngFor="let product of products" class="product-card">
+                                               
         <a [routerLink]="['/product', product.id]" class="product-link">
-          
-          <!-- תמונה -->
+                                                                               
           <div class="image-container">
-            <img 
-              [src]="'http://localhost:5183/images/' + product.imageUrl" 
+                       
+            <img
+              [src]="'http://localhost:5183/images/' + product.imageUrl"
               [alt]="product.name"
               class="product-image"
             />
+                     
           </div>
 
-          <!-- פרטי מוצר -->
+                   
           <div class="product-details">
+                       
             <h3 class="product-name">{{ product.name }}</h3>
+                       
             <p class="product-price">{{ product.price }} ₪</p>
-            <p class="product-category">קטגוריה: {{ product.categoryId }}</p>
-           
-             
+                     
           </div>
 
+                 
         </a>
-         <button (click)="addToCart(product)">הוסף לעגלה 🛒</button>
+                <button (click)="addToCart(product)">הוסף לעגלה 🛒</button>    
+             
       </div>
 
+         
     </div>
-
+     
   </div>
 
+   
   <ng-template #noResults>
+       
     <div class="no-results">
-      ⚠️ לא נמצאו מוצרים התואמים לחיפוש "{{ searchTerm }}" או לטווח המחירים.
+            ⚠️ לא נמצאו מוצרים התואמים לחיפוש "{{ searchTerm }}" או לטווח
+      המחירים.        
     </div>
+     
   </ng-template>
-
 </div>
 
 <ng-template #loadingOrEmpty>
-  <div class="loading-msg">
-    ⏳ טוען מוצרים...
-  </div>
+   
+  <div class="loading-msg">    ⏳ טוען מוצרים...  </div>
 </ng-template>

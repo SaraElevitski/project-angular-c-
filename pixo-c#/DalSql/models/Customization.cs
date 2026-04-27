@@ -7,17 +7,11 @@ public partial class Customization
 {
     public int Id { get; set; }
 
-    public int? ProductId { get; set; }
+    public int OrderItemId { get; set; }
 
     public string? TextToPrint { get; set; }
 
     public string? ColorText { get; set; }
 
-    public int? SizeText { get; set; }
-
-    public string? FontName { get; set; }
-
-    public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
-
-    public virtual Product? Product { get; set; }
+    public virtual OrderItem OrderItem { get; set; } = null!;
 }

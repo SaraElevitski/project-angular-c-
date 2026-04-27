@@ -15,6 +15,8 @@ namespace IDal
         Task<IEnumerable<productDto>> AddProducts(List<ProductCreateDto> dto);
 
         Task<productDto> GetById(int id);
+
+        Task<bool> deleteProductById(int productId);
     }
 
 

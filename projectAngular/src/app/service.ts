@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable,signal } from '@angular/core';
 import { HttpClient, HttpParams, HttpErrorResponse } from '@angular/common/http';
 import { Product } from './models/product';
 import { Observable,throwError, of} from 'rxjs';
@@ -14,10 +14,8 @@ import {OrderCreateDto, Order} from './models/order'
 })
 export class Service {
   private apiUrl = 'http://localhost:5183/api/'
-  // private apiUrlProduct = 'http://localhost:5183/api/product';
-  // private apiUrlCustomer = 'http://localhost:5183/api/customer';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {this.loadUserFromSession}
 
   getProducts(
     searchTerm: string | null,
@@ -56,8 +54,6 @@ export class Service {
   }
 
    signup(dto: CustomerDto): Observable<string> {
-    // Backend returns a plain text message (e.g. "המשתמש נוצר בהצלחה").
-    // Request the response as text to avoid JSON parse errors in the client.
     return this.http.post(`${this.apiUrl}customer/register`, dto, { responseType: 'text' }).pipe(
       catchError(this.handleError)
     );
@@ -99,17 +95,6 @@ export class Service {
    
   }
 
-//   addToCart(product: Product): void {
-//   if (typeof window === 'undefined') return;
-
-//   const raw = localStorage.getItem('cartItems') || '[]';
-//   const cart: Product[] = JSON.parse(raw);
-
-//   cart.push(product);
-//   localStorage.setItem('cartItems', JSON.stringify(cart));
-// }
-
-
   getCart(): CartItem[] {
   if (typeof window === 'undefined') {
     return []; // SSR - אין localStorage
@@ -119,11 +104,6 @@ export class Service {
   return JSON.parse(raw);
 }
 
-
-  // getById(id: number): Observable<CustomerDto> {
-  //   return this.http.get<CustomerDto>(`${this.apiUrlCustomer}/${id}`)
-  //     .pipe(catchError(this.handleError));
-  // }
 
 // שימוש בPOST ולא בGET כדי שהמייל לא יהיה חלק מהURL
   getUserByEmail(email: string) : Observable<CustomerDto | null>
@@ -135,10 +115,53 @@ export class Service {
     );
   }
 
-  postOrder(orderData :OrderCreateDto ) : Observable<Order>
+  createOrder(orderData :OrderCreateDto ) : Observable<Order>
   {
      return this.http.post<Order>(`${this.apiUrl}order`, orderData);
   }
+
+
+  getCurrentCustomerId() : number
+{
+  const currentUserJ = sessionStorage.getItem('user')
+   if(!currentUserJ)
+  {
+    alert('אינך מחובר ,נא התחבר')
+    throw new Error("אינך מחובר, אנא התחבר");
+  }
+  const currentUser = JSON.parse(currentUserJ);
+   return Number(currentUser.id);
+
+}
+
+
+
+public readonly currentUserName = signal<string | null>(null);
+
+    
+    // פונקציה לטעינת שם המשתמש לאחר רענון
+    loadUserFromSession(): void {
+        const userJson = sessionStorage.getItem('user');
+        if (userJson) {
+            try {
+                const userObject = JSON.parse(userJson);
+                // 🚨 שימו לב: משתמשים ב-fullName
+                if (userObject && userObject.fullName) {
+                    this.currentUserName.set(userObject.fullName);
+                }
+            } catch (e) {
+                console.error('Failed to parse user session', e);
+            }
+        }
+    }
+    
+    // נקרא מתוך קומפוננטת הלוגין לאחר הצלחה
+    public loginSuccess(customerData: any): void {
+        // 1. שמור ב-Session Storage
+        sessionStorage.setItem('user', JSON.stringify(customerData));
+        // 2. עדכן את ה-Signal (מעדכן את כל התצוגה אוטומטית)
+        this.currentUserName.set(customerData.fullName); 
+    }
 
 
 

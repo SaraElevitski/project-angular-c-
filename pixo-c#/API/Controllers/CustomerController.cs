@@ -12,6 +12,7 @@ namespace API.Controllers
     {
 
         private readonly ICustomerBll customerB;
+
         //נאתחל אותו בבנאי שמקבל מופע שלו בהזרקה
         public CustomerController(ICustomerBll c)
         {
@@ -19,13 +20,24 @@ namespace API.Controllers
 
         }
 
-        
+        //הרשמה
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] CustomerCreateDto dto)
         {
             await customerB.AddUser(dto);
             return Ok("המשתמש נוצר בהצלחה");
         }
+
+        //מציאת לקוח - בשביל התחברות
+        [HttpPost("find")]
+        public async Task<IActionResult> FindUserByEmail([FromBody] string email)
+        {
+            var customer = await customerB.FindUserByEmail(email);
+            if (customer == null)
+                return NotFound("המשתמש לא נמצא");
+            return Ok(customer);
+        }
+
 
 
     }

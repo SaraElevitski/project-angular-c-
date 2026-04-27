@@ -6,6 +6,10 @@ using System.Threading.Tasks;
 
 namespace Dto
 {
+
+    //...Dto
+    //Server -> Client  
+
     public class CustomerDto
     {
 
@@ -15,4 +19,6 @@ namespace Dto
         public DateOnly? Birthday { get; set; }
         public string? Phone { get; set; }
     }
+
+   
 }

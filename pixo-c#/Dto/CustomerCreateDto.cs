@@ -8,6 +8,10 @@ namespace Dto
 {
     public class CustomerCreateDto
     {
+        //...CreateDto
+        // Client -> Server 
+        //רק משתנים שהלקוח מזין 
+
 
         public string? FullName { get; set; }
 

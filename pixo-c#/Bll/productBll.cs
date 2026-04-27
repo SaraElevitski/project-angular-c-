@@ -29,6 +29,12 @@ namespace Bll
         }
 
 
+        public async Task<bool> deleteProductById(int productId)
+        {
+            bool success = await productD.deleteProductById(productId);
+            return success;
+        }
+
 
 
 

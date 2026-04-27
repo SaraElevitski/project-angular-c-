@@ -62,6 +62,16 @@
       <input id="house_number" type="number" formControlName="house_number" />
     </div>
 
+    <div>
+      <label for="credit_card">מספר כרטיס אשראי  :</label>
+      <input id="credit_card" type="text" formControlName="credit_card" maxlength="16" />
+      <div *ngIf="myForm.get('address.credit_card')?.touched && myForm.get('address.credit_card')?.invalid">
+        <p style="color: red;" *ngIf="myForm.get('address.credit_card')?.hasError('required')">מספר כרטיס נדרש.</p>
+        <p style="color: red;" *ngIf="myForm.get('address.credit_card')?.hasError('pattern')">הכנס 16 ספרות בלבד (ללא מקפים).</p>
+      </div>
+    </div>
+
+
   </div>
 
   <button type="submit" [disabled]="!myForm.valid">לקניה</button>

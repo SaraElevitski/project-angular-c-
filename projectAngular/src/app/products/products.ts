@@ -147,6 +147,7 @@ export class Products implements OnInit {
               let filteredProducts = products;
                 if (typeId !== null) {
                    filteredProducts = products.filter(p => p.typeId === typeId);
+
                 }
 
 
@@ -223,3 +224,4 @@ export class Products implements OnInit {
    this.sortTerms.next(this.sortOrder);
 }
 }
+

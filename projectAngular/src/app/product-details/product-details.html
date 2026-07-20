@@ -1,51 +1,57 @@
 <div class="product-details-container">
-    
-  <div *ngIf="loading" class="loading">
-    <p>⏳ טוען מוצר...</p>
-  </div>
-
-  <div *ngIf="error && !loading" class="error">
-    <p>❌ {{ error }}</p>
-    <a routerLink="/shopping">חזרה למוצרים</a>
-  </div>
-
   <div *ngIf="product && !loading" class="product-content">
-    <h2>{{ product.name }}</h2>
-    
-    <div class="image-wrapper">
-        <img 
-            [src]="'http://localhost:5183/images/' + product.imageUrl" 
+    <div class="product-header">
+      <h2>{{ product.name }}</h2>
+      <p class="product-subtitle">מוצר פרמיום בעיצוב אישי עם אפשרות להוסיף כיתוב צבעוני על התמונה.</p>
+    </div>
+
+    <div class="product-main-layout">
+      <div class="image-shell">
+        <div class="image-frame">
+          <img
+            [src]="'http://localhost:5183/images/' + product.imageUrl"
             [alt]="product.name"
             class="product-image"
-        />
-        
-        <div *ngIf="Caption" class="caption-overlay"  [style.color]="Color">
+          />
+          <div *ngIf="Caption" class="caption-overlay" [style.color]="Color">
             {{ Caption }}
+          </div>
         </div>
-    </div>
-    
-    <div class="product-info">
-      <p><b>Price:</b> {{ product.price }} ₪</p>
-      <p><b> Size:</b> {{ getSizeName(product.sizeId) }}</p>  
-    </div>
+      </div>
 
-    <div *ngIf="!Customization">
-      <button (click)="Customization = true">התאמה אישית</button>
-      <button (click)="handleAddToCart()">הוסף לעגלה</button>
-    </div>
+      <div class="details-side">
+        <div class="product-info-card">
+          <div class="info-row">
+            <span class="info-label">מחיר</span>
+            <span class="info-value">{{ product.price }} ₪</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">מידה</span>
+            <span class="info-value">{{ getSizeName(product.sizeId) }}</span>
+          </div>
+        </div>
 
-    <div *ngIf="Customization">
-      <input 
-        type="text" 
-        [(ngModel)]="Caption" 
-        placeholder="הקלד טקסט אישי"/>
-        <label>בחר צבע כיתוב</label>
-        <input type="color"
-        [(ngModel)]="Color"  >
-        <button (click)="handleAddToCart()">הוסף לעגלה</button>
+        <div class="actions-row">
+          <button class="btn-add" (click)="handleAddToCart()">הוסף לעגלה</button>
+          <button class="btn-custom" (click)="Customization = !Customization">
+            {{ Customization ? 'בטל התאמה אישית' : 'התאמה אישית' }}
+          </button>
+        </div>
+
+        <div *ngIf="Customization" class="customization-box">
+          <label class="input-label">הקלד טקסט אישי</label>
+          <input type="text" [(ngModel)]="Caption" placeholder="אני אוהב/ת אותך" class="custom-input" />
+
+          <div class="color-picker-row">
+            <label>צבע כיתוב</label>
+            <input type="color" [(ngModel)]="Color" class="color-input" />
+          </div>
+
+          <button class="btn-add" (click)="handleAddToCart()">אישור והוספה</button>
+        </div>
+
+        <a [routerLink]="['/shopping']" class="back-link">← חזרה לשופינג</a>
+      </div>
     </div>
-    
-    <a [routerLink]="['/shopping']" class="back-link">← חזרה למוצרים</a>
   </div>
-
 </div>

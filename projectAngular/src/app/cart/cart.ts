@@ -30,6 +30,11 @@ export class Cart implements OnInit {
     this.orderDetails();
   }
 
+  deleteItem(key:string){
+    this.cartItems = this.cartItems.filter(a => a.cartItemId != key )
+    localStorage.setItem('cartItems', JSON.stringify(this.cartItems));
+  }
+
   orderDetails() {
     this.myForm = new FormGroup({
       firstName: new FormControl('', Validators.required),

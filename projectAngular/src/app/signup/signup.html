@@ -1,43 +1,56 @@
-<div *ngIf="!isSigninMode">
-<mat-dialog-content >
-  <h2 mat-dialog-title>הרשמה</h2>
-  <mat-form-field appearance="outline" style="width:100%;">
-    <mat-label>אימייל</mat-label>
-    <input matInput [(ngModel)]="email">
-  </mat-form-field>
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>{{ isSigninMode ? 'התחברות' : 'הרשמה' }}</h2>
+      <p class="auth-subtitle">
+        {{ isSigninMode ? 'התחבר לחשבון שלך והמשך לקניות במהירות.' : 'צור חשבון חדש כדי להתחיל ליהנות מהחנות.' }}
+      </p>
+    </div>
 
-   <mat-form-field appearance="outline" style="width:100%;">
-    <mat-label>שם משתמש</mat-label>
-    <input matInput [(ngModel)]="fullName">
-  </mat-form-field>
+    <div class="auth-body">
+      <div *ngIf="!isSigninMode" class="auth-form">
+        <mat-form-field appearance="outline" class="auth-field">
+          <mat-label>אימייל</mat-label>
+          <input matInput [(ngModel)]="email" />
+        </mat-form-field>
 
-  <!-- טלפון -->
-  <mat-form-field appearance="outline" style="width:100%;">
-    <mat-label>טלפון</mat-label>
-    <input matInput type="tel" [(ngModel)]="phone">
-  </mat-form-field>
+        <mat-form-field appearance="outline" class="auth-field">
+          <mat-label>שם משתמש</mat-label>
+          <input matInput [(ngModel)]="fullName" />
+        </mat-form-field>
 
-  <mat-form-field appearance="outline" style="width:100%;">
-    <mat-label>תאריך לידה</mat-label>
-    <input matInput [matDatepicker]="picker" [(ngModel)]="birthday">
-    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-    <mat-datepicker #picker></mat-datepicker>
-  </mat-form-field>
- </mat-dialog-content>
+        <mat-form-field appearance="outline" class="auth-field">
+          <mat-label>טלפון</mat-label>
+          <input matInput type="tel" [(ngModel)]="phone" />
+        </mat-form-field>
 
-<mat-dialog-actions align="end">
-  <!-- <button mat-button mat-dialog-close>ביטול</button> -->
-  <button mat-raised-button color="primary" (click)="signup()">הרשמה</button>
-</mat-dialog-actions>
+        <mat-form-field appearance="outline" class="auth-field">
+          <mat-label>תאריך לידה</mat-label>
+          <input matInput [matDatepicker]="picker" [(ngModel)]="birthday" />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
 
+        <mat-dialog-actions align="end" class="auth-actions">
+          <button mat-raised-button color="primary" (click)="signup()">הרשמה</button>
+        </mat-dialog-actions>
 
-</div>
+        <div class="auth-footer">
+          <button class="toggle-btn" (click)="isSigninMode = true">כבר רשום? התחבר</button>
+        </div>
+      </div>
 
-<div *ngIf="isSigninMode">
+      <div *ngIf="isSigninMode" class="auth-form">
+        <mat-form-field appearance="outline" class="auth-field">
+          <mat-label>הכנס מייל</mat-label>
+          <input matInput [(ngModel)]="email" />
+        </mat-form-field>
 
-<input placeholder="הכנס מייל" [(ngModel)]="email">
-<button type="button" (click)="checkEmailExists()"> התחבר </button>
-
-<button (click)="isSigninMode = false" type="button"> עדיין לא נרשמת? הרשם עכשיו</button>
-
+        <div class="auth-actions">
+          <button mat-raised-button color="primary" (click)="checkEmailExists()">התחבר</button>
+          <button class="toggle-btn" (click)="isSigninMode = false">עדיין לא נרשמת? הרשם עכשיו</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

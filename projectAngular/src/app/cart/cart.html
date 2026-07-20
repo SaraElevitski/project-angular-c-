@@ -1,85 +1,81 @@
- <div *ngIf="showDetails">
-<div *ngIf="cartItems.length === 0">
-  הסל ריק
-</div>
-
-<div *ngFor="let item of cartItems" class="cart-item"> 
-<div class="image-container">
-  <img [src]="'http://localhost:5183/images/' +item.imageUrl" width="80">
-  <span>{{ item.name }}</span>
-  <span>{{ item.price }} ₪</span>
-<div *ngIf="item.customization" class="custom-details">
-            <p>כיתוב: 
-                <span [style.color]="item.customization.colorText">
-                    <b>{{item.customization.textToPrint}}</b>
-                </span>
-                
-            </p></div>
-           
- </div>
-</div>
- <button (click)="showDetails = false">הזמן עכשיו</button>
-</div>
-
-<div *ngIf="!showDetails">
-  <button (click)="showDetails = true">חזרה לעגלת הקניות</button>
- 
-  <form [formGroup]="myForm"  (ngSubmit)="onSubmit()">
-  <h3>פרטים אישיים</h3>
-  
-  <div>
-    <label for="firstName">שם פרטי:</label>
-    <input id="firstName" type="text" formControlName="firstName" />
-    
-    <div *ngIf="myForm.get('firstName')?.invalid && myForm.get('firstName')?.touched">
-      <p style="color: red;">שם פרטי נדרש.</p>
-    </div>
-  </div>
-
-  <div>
-    <label for="email">דוא"ל:</label>
-    <input id="email" type="email" formControlName="email" />
-    
-    <div *ngIf="myForm.get('email')?.hasError('required') && myForm.get('email')?.touched">
-      <p style="color: red;">כתובת דוא"ל נדרשת.</p>
-    </div>
-    
-    <div *ngIf="myForm.get('email')?.hasError('email') && myForm.get('email')?.touched">
-      <p style="color: red;">כתובת דוא"ל אינה בפורמט תקין.</p>
-    </div>
-  </div>
-
-  <div formGroupName="address">
-    <h4>כתובת</h4>
-    
-    <div>
-      <label for="city">עיר:</label>
-      <input id="city" type="text" formControlName="city" />
+<div class="cart-page">
+  <section class="cart-panel">
+    <div class="cart-header">
+      <h2>עגלת קניות</h2>
+      <p>כאן תוכלי לראות את הפריטים שבחרת ולהשלים הזמנה בקלות.</p>
     </div>
 
-    <div>
-      <label for="house_number">מספר בית:</label>
-      <input id="house_number" type="number" formControlName="house_number" />
-    </div>
+    <div *ngIf="showDetails">
+      <div *ngIf="cartItems.length === 0" class="empty-cart">הסל ריק</div>
 
-    <div>
-      <label for="credit_card">מספר כרטיס אשראי  :</label>
-      <input id="credit_card" type="text" formControlName="credit_card" maxlength="16" />
-      <div *ngIf="myForm.get('address.credit_card')?.touched && myForm.get('address.credit_card')?.invalid">
-        <p style="color: red;" *ngIf="myForm.get('address.credit_card')?.hasError('required')">מספר כרטיס נדרש.</p>
-        <p style="color: red;" *ngIf="myForm.get('address.credit_card')?.hasError('pattern')">הכנס 16 ספרות בלבד (ללא מקפים).</p>
+      <div class="cart-list" *ngIf="cartItems.length > 0">
+        <div *ngFor="let item of cartItems" key="item.cartItemId" class="cart-item">
+          <div class="cart-item-left">
+            <img [src]="'http://localhost:5183/images/' + item.imageUrl" alt="{{ item.name }}" />
+            <div class="cart-item-info">
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-price">{{ item.price }} ₪</span>
+              <div *ngIf="item.customization" class="custom-details">
+                <p>כיתוב:
+                  <span [style.color]="item.customization.colorText"><b>{{ item.customization.textToPrint }}</b></span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <button class="delete-btn" (click)="deleteItem(item.cartItemId)">🗑️</button>
+        </div>
       </div>
+
+      <button class="toggle-btn" (click)="showDetails = false">הזמן עכשיו</button>
     </div>
 
+    <div *ngIf="!showDetails" class="checkout-section">
+      <button class="toggle-btn" (click)="showDetails = true">חזרה לעגלת הקניות</button>
 
-  </div>
+      <form [formGroup]="myForm" (ngSubmit)="onSubmit()" class="checkout-form">
+        <h3>פרטים אישיים</h3>
 
-  <button type="submit" [disabled]="!myForm.valid">לקניה</button>
-</form>
+        <div class="form-row">
+          <label for="firstName">שם פרטי:</label>
+          <input id="firstName" type="text" formControlName="firstName" />
+          <div class="field-error" *ngIf="myForm.get('firstName')?.invalid && myForm.get('firstName')?.touched">
+            שם פרטי נדרש.
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="email">דוא"ל:</label>
+          <input id="email" type="email" formControlName="email" />
+          <div class="field-error" *ngIf="myForm.get('email')?.hasError('required') && myForm.get('email')?.touched">
+            כתובת דוא"ל נדרשת.
+          </div>
+          <div class="field-error" *ngIf="myForm.get('email')?.hasError('email') && myForm.get('email')?.touched">
+            כתובת דוא"ל אינה בפורמט תקין.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <h4>כתובת</h4>
+          <div class="form-row">
+            <label for="city">עיר:</label>
+            <input id="city" type="text" formControlName="city" />
+          </div>
+          <div class="form-row">
+            <label for="house_number">מספר בית:</label>
+            <input id="house_number" type="number" formControlName="house_number" />
+          </div>
+          <div class="form-row">
+            <label for="credit_card">מספר כרטיס אשראי :</label>
+            <input id="credit_card" type="text" formControlName="credit_card" maxlength="16" />
+            <div class="field-error" *ngIf="myForm.get('address.credit_card')?.touched && myForm.get('address.credit_card')?.invalid">
+              <span *ngIf="myForm.get('address.credit_card')?.hasError('required')">מספר כרטיס נדרש.</span>
+              <span *ngIf="myForm.get('address.credit_card')?.hasError('pattern')">הכנס 16 ספרות בלבד (ללא מקפים).</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="!myForm.valid" class="submit-btn">לקניה</button>
+      </form>
+    </div>
+  </section>
 </div>
-
-
-
-
-
-    
